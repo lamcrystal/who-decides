@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Decides?</title>
+<meta name="description" content="A compendium of 30 classmate microresponses on digital product design, asking who really makes the decisions in a product: the designer, the user, or a default.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="designed">
+/* Layout: one reading column for the essay, then a re-sortable grid of entries. Each decider owns one color; "Default" wears the browser's own default link blue. */
+:root {
+  --paper: #F1F2EE;
+  --card: #FAFBF8;
+  --ink: #17191A;
+  --muted: #5B615D;
+  --rule: #D4D8D1;
+  --designer: #B0124F;
+  --user: #0A7255;
+  --default: #0000EE;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121413; --card: #1A1D1B; --ink: #E7EAE5; --muted: #9AA29C; --rule: #2C312E;
+    --designer: #FF6F9C; --user: #4FD3A6; --default: #93A0FF; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121413; --card: #1A1D1B; --ink: #E7EAE5; --muted: #9AA29C; --rule: #2C312E;
+  --designer: #FF6F9C; --user: #4FD3A6; --default: #93A0FF; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 19px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.mono, .label { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; }
+.label { text-transform: uppercase; color: var(--muted); }
+
+/* Masthead */
+header.mast { padding-block: 56px 40px; display: grid; gap: 28px; border-bottom: 1px solid var(--rule); }
+.mast .topline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+h1 {
+  font-family: var(--display); font-weight: 800; font-size: clamp(56px, 12vw, 152px);
+  line-height: .9; letter-spacing: -.035em; margin: 0; text-wrap: balance;
+}
+h1 .q { color: var(--designer); }
+.sub { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.25; margin: 0; max-width: 30ch; color: var(--muted); }
+.key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.key > div { padding: 16px 20px 4px 0; display: grid; gap: 6px; min-width: 0; }
+.key > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.key strong { font-family: var(--display); font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.key p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.c-Designer { color: var(--designer); } .bg-Designer { background: var(--designer); }
+.c-User { color: var(--user); } .bg-User { background: var(--user); }
+.c-Default { color: var(--default); } .bg-Default { background: var(--default); }
+
+/* Raw-mode switch */
+.rawswitch { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.rawswitch button, .sorts button {
+  font: 500 13px/1 var(--mono); letter-spacing: .03em; cursor: pointer;
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  padding: 10px 14px; border-radius: 999px;
+}
+.rawswitch button:hover, .sorts button:hover { background: var(--ink); color: var(--paper); }
+button:focus-visible { outline: 2px solid var(--designer); outline-offset: 3px; }
+
+/* Essay */
+section.essay { padding-block: 56px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; border-bottom: 1px solid var(--rule); }
+.essay aside { position: relative; }
+.essay aside .label { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); display: block; }
+.essay h2, .collection h2 { font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1.1; margin: 0 0 20px; letter-spacing: -.01em; }
+.essay .text { max-width: 66ch; }
+.essay .text p { margin: 0 0 1.1em; }
+.essay .text p:first-child::first-line { font-variant: small-caps; letter-spacing: .03em; }
+
+/* Collection */
+section.collection { padding-block: 56px 72px; }
+.chead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+.chead p { margin: 0; color: var(--muted); font-size: 17px; max-width: 46ch; }
+.sorts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sorts .label { margin-right: 4px; }
+.sorts button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.group { margin-top: 44px; }
+.ghead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 12px; border-bottom: 2px solid currentColor; margin-bottom: 20px; }
+.ghead h3 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4vw, 40px); margin: 0; letter-spacing: -.02em; line-height: 1; }
+.ghead .gnote { font-size: 16px; color: var(--muted); flex: 1 1 280px; }
+.ghead .count { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.sub-label { margin: 24px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+article.entry {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 20px 22px 18px; display: grid; gap: 12px; min-width: 0;
+  border-top: 4px solid var(--edge, var(--rule));
+}
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.meta .who { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--ink); }
+.tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; border: 1px solid currentColor; }
+.entry blockquote, .entry .resp { margin: 0; font-size: 17.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.entry blockquote { font-style: normal; padding-left: 14px; border-left: 3px solid var(--edge, var(--rule)); }
+.cite { font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; border-top: 1px dashed var(--rule); padding-top: 10px; }
+.cite a { color: inherit; }
+details.ctx { font-size: 15px; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: 10px; }
+details.ctx summary { cursor: pointer; font-family: var(--mono); font-size: 12.5px; }
+details.ctx p { margin: 8px 0 0; line-height: 1.5; }
+
+footer { border-top: 1px solid var(--rule); padding-block: 28px 48px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--muted); }
+
+@media (max-width: 820px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  section.essay { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .essay aside .label { position: static; }
+}
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .key { grid-template-columns: minmax(0, 1fr); }
+  .key > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  header.mast { padding-block: 32px 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  article.entry { transition: transform .15s ease; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="topline">
+      <span class="label">A compendium · Visual Culture Seminar · Fall 2026</span>
+      <span class="label">15 excerpts · 15 responses · 16 classmates</span>
+    </div>
+    <h1>Who<br>decides<span class="q">?</span></h1>
+    <p class="sub">Designers, users, and the defaults in between.</p>
+    <div class="key" aria-label="The three deciders">
+      <div><strong class="c-Designer"><span class="dot bg-Designer"></span>Designer</strong><p>The person we assume is choosing, on purpose and informed.</p></div>
+      <div><strong class="c-User"><span class="dot bg-User"></span>User</strong><p>The person products promise to put in control.</p></div>
+      <div><strong class="c-Default"><span class="dot bg-Default"></span>Default</strong><p>The choice nobody made, handed down by a model, a platform, or one culture's habits.</p></div>
+    </div>
+    <div class="rawswitch">
+      <button id="raw" type="button" aria-pressed="false">Let the default decide</button>
+      <span class="mono" style="color:var(--muted)">Removes every design choice on this page and shows it the way your browser would by default.</span>
+    </div>
+  </header>
+
+  <section class="essay" aria-labelledby="essay-h">
+    <aside><span class="label">Framing essay</span></aside>
+    <div>
+      <h2 id="essay-h">Who actually decided?</h2>
+      <div class="text"><p>Every digital product is the result of hundreds or thousands of decisions. Someone decided what color a banking app should be, how much information belongs on a menu, and whether you should tap through layers of screens or just say what you want. When a product feels intuitive, it's easy to forget that any of these were decisions at all. This collection asks a simple question about them: who actually decided?</p>
+<p>There are three possible answers. The first is the designer, who we assume is in charge. The second is the user, whom products promise to put in control. The third is the default: the choice no one consciously makes, because it arrives already made by a platform, an AI model, or a culture that treats its own habits as universal. The microresponses gathered here, written by my classmates over ten weeks, suggest that the default is doing more of the deciding than we notice, and that good design starts with catching it.</p>
+<p>The designer is supposed to be the one choosing. Erika Hall states the standard plainly in an excerpt Hannah selected: “Design is the application of intention, and you are only as intentional as you are informed.” Yen pushed this further after Jonathan Lee's guest lecture. She noted that designers are hired not just for taste but for a “context window of taste”: the ability to explain why a decision fits the people it is for. Intention, in other words, is not a feeling. It depends on knowing who you are designing for.</p>
+<p>That is exactly where defaults slip in. Early in the semester, Felix argued that colors carry universal meanings. Jiho agreed that bank apps in both the U.S. and Korea use blue, reasoning that “there must be a good reason why so many people statistically rely on blue.” Valerie answered with a single counterexample: “Banks for me are vibrant red. HSBC, ICBC, DBS, Bank of China are all red.” What looked like a universal rule was one region's habit. Phoebe Yu's video, excerpted by Natay, makes the same point about convenience itself: “The Japanese user often measures convenience by the amount of inconvenience they avoid causing to others.” If even convenience is cultural, then any rule that claims to be intuitive for everyone has already decided whose intuition counts.</p>
+<p>Generative AI turns this kind of default into a product feature. Ted Chiang, in a line Simrin chose, writes that when AI generates from a prompt, “it has to fill in for all of the choices that you are not making.” The Meta glasses demo that Jasmine excerpted sells this as freedom: “instead of navigating through layers of menus, you just talk to it and say what you need.” But every choice the menu used to show you is still being made, just not by you and not visibly. Valerie described what gets lost: when a short prompt produces a long essay, “the opportunity for growth was robbed from you.” Andrea's excerpt from Chiang sums up the cost in one sentence: “It reduces the amount of intention in the world.”</p>
+<p>What about the user? Matias offers some hope, observing that “users can flip a product on its head and make something completely different from what it was originally intended to do.” But Linzhuo, describing the busy design style and constant pop-ups of Chinese shopping apps, highlights the other side: “apps gradually test changes to see what users will tolerate in pursuit of company profits.” Users often decide only within limits someone else has set.</p>
+<p>So who decides? Increasingly, defaults do the choosing, whether they come from a model, a platform, or one culture's norms. The designer's job is not to remove defaults, which is impossible, but to notice them and choose on purpose. Leila said it about AI, but it applies to every default: we should “choose selectively what we are handing off versus what we are doing ourselves.”</p>
+<p>This site is built to explore this idea. I have set the collection's default view to group every entry by who is doing the deciding: Designer, User, or Default. But the controls above the collection let any reader re-sort it by week, by classmate, or by excerpt versus response. My organization is a default too. You can just accept the default organization, or decide on a new one for yourself. Scroll down to read the full microresponses and sort them your own way.</p></div>
+    </div>
+  </section>
+
+  <section class="collection" aria-labelledby="coll-h">
+    <div class="chead">
+      <div>
+        <h2 id="coll-h">The collection</h2>
+        <p>Every entry was written or selected by a classmate and appears exactly as submitted. This is my sort. Choose your own.</p>
+      </div>
+      <div class="sorts" role="group" aria-label="Sort the collection">
+        <span class="label">Sort by</span>
+        <button type="button" data-sort="decider" aria-pressed="true">Who decides (my default)</button>
+        <button type="button" data-sort="week" aria-pressed="false">Week (oldest first)</button>
+        <button type="button" data-sort="name" aria-pressed="false">Classmate (A–Z)</button>
+        <button type="button" data-sort="type" aria-pressed="false">Excerpt or response</button>
+      </div>
+    </div>
+    <div id="groups"></div>
+  </section>
+
+  <footer>
+    <span class="mono">Compiled by Crystal Lam. Entries by Andrea, Charitaa, Fan, Felix, Hannah, Jasmine, Jiho, Jonathan, Jun Hee, Leila, Linzhuo, Matias, Natay, Simrin, Valerie and Yen.</span>
+    <span class="mono">Site generated with Claude. Its code is a default too.</span>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"text": "The main driver of human accomplishment is simply a uniquely human capacity for variability, an impulse to generate a multiplicity of ways to do things in reaction to different circumstances.", "name": "Charitaa", "week": 2, "type": "Excerpt", "decider": "Designer", "cite": "Colomina, Beatriz, and Mark Wigley. 2017. “Are We Human?” Lars Müller Publishers, January 15. https://www.lars-mueller-publishers.com/are-we-human?srsltid=AfmBOorLFpUkesXarFyfo-VkP-TcjMx5o0wFK_AeHOgFL1bUCM_KXcxp.", "rwho": "", "rsaid": ""}, {"text": "Today's designers are beginning to realize that endless possibilities for design lie dormant not just in the new situations brought on by technology, but also in the common circumstances of our daily lives. Creation of novel things is not the only creativity. The sensibility that allows one to rediscover the unknown in the familiar is equally creative. We hold a great accumulation of culture in our own hands, yet we remain unaware of its value. The ability to make use of these cultural assets as a virgin resource is no less creative than the ability to produce something out of nothing. Beneath our feet lies a gigantic, untouched vein of ore. Just as simply donning sunglasses makes the world look fresher to us, there is an unlimited number of ways of looking at things, and most of them haven't been discovered yet. To awaken and activate those new ways of perceiving things is to enrich our cognitive faculty, and this relates to the enrichment of the relationship between objects and human beings. Design is not the act of amazing an audience with the novelty of forms or materials; it is the originality that repeatedly extracts astounding ideas from the crevices of the very commonness of everyday life. Designers who have inherited the legacy of modernism and shoulder the new century have gradually begun to explore their consciousness of that fact.", "name": "Jun Hee", "week": 2, "type": "Excerpt", "decider": "Designer", "cite": "Hara, Kenya. 2007. “What is Design?” In Designing Design, Lars Müller Publishers.", "rwho": "", "rsaid": ""}, {"text": "Focusing on “the user” exclusively is an easy way to forget about the wider context around that user. And that’s how you get ants, and a lot of otherwise well-meaning designers participating in unsustainable and unethical businesses. Word choice matters. Design is the application of intention, and you are only as intentional as you are informed.", "name": "Hannah", "week": 3, "type": "Excerpt", "decider": "Designer", "cite": "Hall, Erika.\"A Design Research Framework.\" Mule Design, October 25, 2022. https://www.muledesign.com/blog/design-research-framework", "rwho": "", "rsaid": ""}, {"text": "I think he was thinking in a very philosophical point of view and I think in the real world there is no way to figure out every possible outcome because they can be endless and every person interacts with or understands design differently. Even though designers have a responsibility to research and think critically about their choices, I don't think every unintended outcome can necessarily be considered intentional.", "name": "Andrea", "week": 3, "type": "Response", "decider": "Designer", "cite": "", "rwho": "Felix", "rsaid": "He mentioned that there is no such thing as designing with no intention, or not knowing all the different consequences or interpretations that can come from a design. He argued that the outcome of a design was still intentional if the designer made a conscious decision not to investigate the possible outcomes."}, {"text": "For me, understanding and articulating why something feels right does not come as intuitively as designing something to feel right. But they are two sides of the same coin. There must be a reason. It can be as simple as a particular spring curve or something more innate, like metaphors. Analyzing and making sense of design details beyond just \"it feels nice\" helps nurture taste, amplify the level of execution, and grow an appreciation for how hard the pursuit of excellence is.", "name": "Leila", "week": 5, "type": "Excerpt", "decider": "Designer", "cite": "Freidberg, Rauno. 2023. \"Invisible Details of Interaction Design.\" Every. https://every.to/p/invisible-details-of-interaction-design", "rwho": "", "rsaid": ""}, {"text": "It really relates to what Phoebe Yu said in her video. I think it's important to keep culture in mind while designing or seeing designs to fully understand why something might be designed in certain way. It also made me think about how designers have to balance their own cultural backgrounds with the needs of the people they are designing for. For example, if she would move back, would she change her approach to design again based on a different audience or would she keep some of the approaches she developed while designing in a different cultural environment?", "name": "Hannah", "week": 5, "type": "Response", "decider": "Designer", "cite": "", "rwho": "Jasmine", "rsaid": "She was talking about how her approach of designing changed because she has a different cultural background. So for her and where she is from it is normal to have a lot of information on a website and that's what she is/was used to. So she was always trying to put every single information on her design even though she necessarily didn't need to."}, {"text": "I think what resonated with me the most was his advice on how we should prepare ourselves as designers: we’re not hired just for our taste, but more importantly, for our “context window of taste.”\n\nIt reminded me of our presentation tomorrow. Michael and Rijk have already reminded us to be prepared to explain the “why” behind our decisions. I think being able to articulate the reasoning behind a design decision, rather than simply relying on intuition, is a really important skill for designers.", "name": "Yen", "week": 6, "type": "Response", "decider": "Designer", "cite": "", "rwho": "Jonathan Lee", "rsaid": "Jonathan introduced lots of latest AI tools and recommended us for some reference. He further more answered our questions for him according to careers, ai, and his products."}, {"text": "This was a super interesting perspective on this because we often hear that since AI can do most things for us, our main job is going to be to use \"our good taste\" to determine the best outcome and let the machine \"handle the rest\". But this made me think about how the concept of good taste is also going to evolve with the rest of the industry. Less about having a good visual eye and more about knowing what is actually building and what problems are worth solving. Taste becomes truly useful when it is informed by the context within which it must exist! Example: When you make 100 different prototypes using AI, knowing which versions actually help the target user would be my new definition of having \"good taste\".", "name": "Charitaa", "week": 6, "type": "Response", "decider": "Designer", "cite": "", "rwho": "Johnathan", "rsaid": "\"Taste becomes useful when it is informed by the product and the people using it\""}, {"text": "I think that to be a good designer, we need to maintain control over our work while using AI as a tool rather than letting it make the decisions for us. For example, Jonathan Lee used AI for his presentation slides, but he gave it direction based on his previous work and told it what kind of design to create. In that sense, he was still the one making the creative decisions and using AI to execute or develop his ideas, rather than blindly accepting whatever AI produced.", "name": "Andrea", "week": 6, "type": "Response", "decider": "Designer", "cite": "", "rwho": "Jonathan", "rsaid": "He talked about finding a balance between having enough ownership over our work and making sure we don’t feel like AI is doing the work for us."}, {"text": "\"When photography was first developed, I suspect it didn’t seem like an artistic medium because it wasn’t apparent that there were a lot of choices to be made; you just set up the camera and start the exposure. But over time people realized that there were a vast number of things you could do with cameras, and the artistry lies in the many choices that a photographer makes. It might not always be easy to articulate what the choices are, but when you compare an amateur’s photos to a professional’s, you can see the difference. So then the question becomes: Is there a similar opportunity to make a vast number of choices using a text-to-image generator?\"", "name": "Matias", "week": 9, "type": "Excerpt", "decider": "Designer", "cite": "Chiang, Ted. “Why A.I. Isn’t Going to Make Art.” The New Yorker, August 31, 2024. https://archive.ph/EQGJP#selection-102.0-2122.0", "rwho": "", "rsaid": ""}, {"text": "I think this is something we do instinctively as designers. We build up to the reveal because we feel people need context first. Having worked across several design fields, I’ve noticed one constant when pitching: you’re always defending your choices and explaining the reasoning behind them, because people tend to question a design when they don’t understand the intent behind it. \n\nI guess the catch is that we carry this habit into places where it works against us, like job interviews, which is what Juliette was saying. Answering the question first and then telling the story behind it lands much better because leading with the headline, insight, or recommendation, and then walking people through how you got there, makes the story feel purposeful rather than like a long wait for the final point.Definitely something to keep in mind.", "name": "Charitaa", "week": 9, "type": "Response", "decider": "Designer", "cite": "", "rwho": "Juliette", "rsaid": "She was talking about the pyramid principle how it works differently for businessmen vs designers."}, {"text": "I agree with this because without knowing how to prompt ai tools to be a coworker and help you design more efficiently is important- you have to have the design knowledge and foundations to intuitively direct the models to generate what you envision.", "name": "Simrin", "week": 9, "type": "Response", "decider": "Designer", "cite": "", "rwho": "Andrea", "rsaid": "Its about the decisions behind the prompts not necessarily about the tools. We as the designers are the decision makers and make choices for each idea we have - our ability to prompt is what is behind creativity"}, {"text": "Art is notoriously hard to define, and so are the differences between good art and bad art. But let me offer a generalization: art is something that results from making a lot of choices.", "name": "Fan", "week": 10, "type": "Excerpt", "decider": "Designer", "cite": "Chiang, Ted. “Why A.I. Isn’t Going to Make Art.” The New Yorker, August 31, 2024. https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art.", "rwho": "", "rsaid": ""}, {"text": "This reminded me of an undergraduate project where we had to choose a main color for our brand and consider its meaning before designing. Interestingly, several students chose the same color for different reasons because of their different cultural backgrounds and interpretations. The professor’s discussion helped me understand why color can carry different meanings for different people.", "name": "Fan", "week": 2, "type": "Response", "decider": "User", "cite": "", "rwho": "Andrew", "rsaid": "The professor discussed the meaning of color used in design and explained that colors can have different meanings depending on cultural and social backgrounds. Therefore, when designing, we need to consider the context behind the use of color, such as the target audience’s culture, experiences, and the purpose of the product."}, {"text": "I always remember being told that you can never design for everyone, but what if this were no longer the case? With AI tools, you can now build the tools needed for whatever work you are doing. This turns AI from a tool into a material that can be sculpted to your desire. This, however, is not a fully positive reading of it, as you must always be conscious of new technology, as every action has a consequence. Still, I can't help but imagine a decentralization of commodity production; taking away the \"master\" in design, production can take on a far more dynamic form. Design resits a strict definition, but I believe its the action one takes to change an existing situation, a universal act.I think of this quote by Gilbert Simondon: \"Design, in its 'machinic' and ecosophical dimension, must therefore aspire to produce resingularised and resingularising 'artefact-interfaces', places of heterogenesis connecting natural, cultural, subjective and technical elements. Once it gets out of its 'Paleolithic Era', design can then become a 'major art' of ecosophy, where 'the form, the envelope, the way of doing things will no longer be that of non-biodegradable trash, but will become the heart of the productive project' (Conésa and Lemarchands 1991: 46–7).\"", "name": "Jonathan", "week": 2, "type": "Response", "decider": "User", "cite": "", "rwho": "Andrew Leclair", "rsaid": "They talked about tooling within digital products. How people building personalized tooling will be the future"}, {"text": "Let’s say you’re at McDonald’s, you’re using Apple Pay to get your McFlurry and fries. The American user might be like, this is super convenient, my wallet is lighter, I’m carrying less coins when I tap, and I don’t feel like I’m spending money if you’re a Japanese user, you might think Apple Pay is very convenient because it helps me not hold up the line for other people. I don’t have to fumble through my coins, make everyone wait. Apple Pay helps me help other people.", "name": "Fan", "week": 4, "type": "Excerpt", "decider": "User", "cite": "Yu, Phoebe. “Japanese Web Design: Weird, but It Works. Here’s Why.” YouTube video, 2024. YouTube video", "rwho": "", "rsaid": ""}, {"text": "The Japanese user often measures convenience by the amount of inconvenience they avoid causing to others rather than solely the time or effort saved for themselves.", "name": "Natay", "week": 5, "type": "Excerpt", "decider": "User", "cite": "Phoebe Yu, “Japanese Web Design: Weird, but It Works. Here’s Why,” YouTube video, 11:49, July 15, 2024, https://www.youtube.com/watch?v=vi8pyS076a8", "rwho": "", "rsaid": ""}, {"text": "I think design preferences vary across countries. Designers also consider a country’s design history and what its users are accustomed to. Personally, I find clear and simple designs more comfortable to use. When a design feels cluttered, I get frustrated and lose the motivation to keep using it.\n\nCompared with apps and websites in the US, those in China often feel more complex, with more small tabs, pop-ups, and pages. Even when people find this frustrating, the dominance of major companies means there may be no suitable, simpler alternative. They end up putting up with the clutter.\n\nMore than one person I know has mentioned this to me. The constant pop-ups can feel as though an app is training users to get used to them and eventually accept them. To me, there is something coercive about this pattern: apps gradually test changes to see what users will tolerate in pursuit of company profits.", "name": "Linzhuo", "week": 5, "type": "Response", "decider": "User", "cite": "", "rwho": "Hannah", "rsaid": "She talked about the differences between Japanese and American website design, and the design preferences in each country."}, {"text": "It was interesting and refreshing to see a completely different perspective on AI. I feel that having more conversations about this sensitive topic is only beneficial for some people. Especially seeing the different dynamics and approaches other cultures have to the same product we all use is incredible because, time and time again, it shows how users can flip a product on its head and make something completely different from what it was originally intended to do.", "name": "Matias", "week": 5, "type": "Response", "decider": "User", "cite": "", "rwho": "Val", "rsaid": "Shared about the different perspectives when it comes to AI and the focus of AI in the context of other countries. She explained how Agentic AI has a different focus in China and how they are more focused on drone tech and more specialized tech inside the broader topic of AI in comparison to the US where it is more integrated into our economic system and investment system."}, {"text": "I think this is a very interesting take, because it is true that the general public has access to so many AI technologies right now, and that may become more limited in the future, or need to be paid for. However either way, with AI, humans should take control of the machine rather than the other way around, and choose selectively what we are handing off versus what we are doing ourselves.", "name": "Leila", "week": 6, "type": "Response", "decider": "User", "cite": "", "rwho": "Jonathan", "rsaid": "The industry of AI is still being defined, and pricing and access to the technologies will change over time. The point of giving full access right now is to get the general public comfortable with the concept and to get more information from them. However, even with AI, people will always want the direct access to sources and won't hand off all their work."}, {"text": "I actually thought this was a good point. Not only in the States but also in Korea, bank apps heavily feature blue or green tones, which made me think there must be a good reason why so many people statistically rely on blue. Using a recognizable, symbolic color helps people remember the app much better than using unfamiliar colors they rarely see, or using almost no color at all.", "name": "Jiho", "week": 2, "type": "Response", "decider": "Default", "cite": "", "rwho": "Felix", "rsaid": "He mentioned about how people uses the blue color to design finance apps to convey a sense of trust and reliability."}, {"text": "I think considering the countries that he was brought up in versus mine (Germany/Spain vs Hong Kong), in the angle of anthropology, I can see why he would believe what he does. It does seem logical to believe that if we pool everyone together, we will eventually come to some sort of conclusion about what colours mean. But my response is:\n\nWhen the class was discussing how banks were blue, that's not the case for me at all. Banks for me are vibrant red. HSBC, ICBC, DBS, Bank of China are all red. The interior of these banks even use red as the accent. Doesn't this alone showcase the diversity in our opinions?", "name": "Valerie", "week": 2, "type": "Response", "decider": "Default", "cite": "", "rwho": "Felix", "rsaid": "He advocated for the idea that colours do indeed have some sort of universal meaning that can be brought forth through research. In slack, he brings up a study done in 2020 by Google that concludes in some form that there is meaning attributed to the spectrum of colours."}, {"text": "It's really just a need of the need for reassurance by giving you as much information as possible and high context delivery.", "name": "Jiho", "week": 4, "type": "Excerpt", "decider": "Default", "cite": "Phoebe, Yu. 2024. \"Japanese web design: weird, but it works. Here's why.\" Posted July 15, 2024. Youtube, 11:48. https://www.youtube.com/watch?v=vi8pyS076a8&t=1s", "rwho": "", "rsaid": ""}, {"text": "This is the first time that we have integrated an AI agent directly into the operating system. So now, instead of navigating through layers of menus, you just talk to it and say what you need.", "name": "Jasmine", "week": 7, "type": "Excerpt", "decider": "Default", "cite": "Wood, Tyriel - VR Tech. 2026. “Meta VR Glasses - Full On Stage Live Demonstration.” Posted September 24, 2026. YouTube, 12:40. https://www.youtube.com/watch?v=S0rI6qABYMg", "rwho": "", "rsaid": ""}, {"text": "Research shows that ninety-eight languages have words for the same eleven basic colors; however the meaning a colour may have can be very different. There are conflicting theories on whether the cultural meanings of colors can be categorised. Meanings can change over time and depend on the context.", "name": "Hannah", "week": 8, "type": "Excerpt", "decider": "Default", "cite": "Pater, Ruben. \"The Politics of Design: A (Not So) Global Manual for Visual Communication\". BIS Publishers, 2016.", "rwho": "", "rsaid": ""}, {"text": "The selling point of generative A.I. is that these programs generate vastly more than you put into them, and that is precisely what prevents them from being effective tools for artists.", "name": "Jasmine", "week": 9, "type": "Excerpt", "decider": "Default", "cite": "Chiang, Ted. 2024. \"Why A.I. Isn't Going To Make Art.\" The New Yorker, August 31. https://archive.ph/EQGJP#selection-681.618-681.803", "rwho": "", "rsaid": ""}, {"text": "If an A.I. generates a ten-thousand-word story based on your prompt, it has to fill in for all of the choices that you are not making.", "name": "Simrin", "week": 9, "type": "Excerpt", "decider": "Default", "cite": "Why Ai won’t make art", "rwho": "", "rsaid": ""}, {"text": "It reduces the amount of intention in the world.", "name": "Andrea", "week": 9, "type": "Excerpt", "decider": "Default", "cite": "Ted Chiang, “Why A.I. Isn’t Going to Make Art,” The New Yorker, August 31, 2024, https://archive.ph/EQGJP#selection-1821.534-1821.582", "rwho": "", "rsaid": ""}, {"text": "I think this is a statement that rings true now more than ever. The essence of generative AI is to reduce the time it feels like an idiot by making the duration of the task as short as possible. If you create a 4000 word essay with a 100 word prompt, you didn't have to risk feeling like an idiot for another 3900 words. The opportunity for growth was robbed from you. The mark of intelligence is not the ability to produce/reproduce a product; Lord knows we don't need more student essays or vibe coded websites. Intelligence and taste grows through active authorship, not just through passive, ego-free creation.", "name": "Valerie", "week": 9, "type": "Response", "decider": "Default", "cite": "", "rwho": "Juliette", "rsaid": "An important trait in intelligent people is their ability to tolerate being stupid for a more extended period of time. If you can stand feeling stupid for eight hours a day and not go crazy, you could become a rocket scientist. They get bored at knowing what's going on, and jump at opportunities to not know anything."}, {"text": "In the words often attributed to Marshall McLuhan (but more properly ascribed to Winston Churchill): 'we shape our tools, and thereafter our tools shape us.\" We are the technology of our tools: they shape and form us. Our tools have agency, and thus a claim upon the more-than-human world as well.", "name": "Felix", "week": 10, "type": "Excerpt", "decider": "Default", "cite": "James Bridle, Ways of Being: Animals, Plants, Machines: The Search for a Planetary Intelligence (New York: Farrar, Straus and Giroux, 2022), Page 18.", "rwho": "", "rsaid": ""}];
+const NOTES = {
+  Designer: "Entries about choosing on purpose: intention, taste, and knowing who you design for.",
+  User: "Entries about what people do with products, and the limits they do it within.",
+  Default: "Entries about choices that arrive already made, by culture, platforms, or AI."
+};
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+const paras = s => s.split(/\n\s*\n/).map(p => esc(p.trim())).join('<br><br>');
+
+function card(e) {
+  const body = e.type === 'Excerpt'
+    ? `<blockquote>${paras(e.text)}</blockquote><div class="cite">${linkify(e.cite)}</div>`
+    : `<div class="resp">${paras(e.text)}</div>` +
+      (e.rwho ? `<details class="ctx"><summary>Responding to ${esc(e.rwho)}</summary><p>${esc(e.rsaid)}</p></details>` : '');
+  return `<article class="entry" style="--edge:var(--${e.decider.toLowerCase()})">
+    <div class="meta"><span class="who">${esc(e.name)}</span><span>Week ${e.week}</span><span>${e.type}</span>
+    <span class="tag c-${e.decider}">${e.decider}</span></div>${body}</article>`;
+}
+const byWeekType = (a, b) => a.week - b.week || (a.type === b.type ? 0 : a.type === 'Excerpt' ? -1 : 1);
+
+function render(mode) {
+  let groups = [];
+  if (mode === 'decider') {
+    groups = ['Designer', 'User', 'Default'].map(k => ({ key: k, title: k, cls: 'c-' + k, note: NOTES[k], items: DATA.filter(e => e.decider === k), split: true }));
+  } else if (mode === 'week') {
+    [...new Set(DATA.map(e => e.week))].sort((a, b) => a - b)
+      .forEach(w => groups.push({ title: 'Week ' + w, items: DATA.filter(e => e.week === w) }));
+  } else if (mode === 'name') {
+    [...new Set(DATA.map(e => e.name))].sort()
+      .forEach(n => groups.push({ title: n, items: DATA.filter(e => e.name === n) }));
+  } else {
+    groups = ['Excerpt', 'Response'].map(t => ({ title: t + 's', items: DATA.filter(e => e.type === t) }));
+  }
+  document.getElementById('groups').innerHTML = groups.map(g => {
+    const items = g.items.slice().sort(byWeekType);
+    let inner;
+    if (g.split) {
+      inner = ['Excerpt', 'Response'].map(t => {
+        const sub = items.filter(e => e.type === t);
+        return sub.length ? `<div class="label sub-label">${t}s</div><div class="grid">${sub.map(card).join('')}</div>` : '';
+      }).join('');
+    } else {
+      inner = `<div class="grid">${items.map(card).join('')}</div>`;
+    }
+    return `<section class="group ${g.cls || ''}">
+      <div class="ghead"><h3>${g.title}</h3>${g.note ? `<span class="gnote">${g.note}</span>` : ''}<span class="count">${items.length} entr${items.length === 1 ? 'y' : 'ies'}</span></div>
+      ${inner}</section>`;
+  }).join('');
+}
+
+let mode = 'decider';
+try { mode = localStorage.getItem('wd-sort') || 'decider'; } catch (e) {}
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.sorts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === m)));
+  render(m);
+  try { localStorage.setItem('wd-sort', m); } catch (e) {}
+}
+document.querySelectorAll('.sorts button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.sort)));
+setMode(mode);
+
+const rawBtn = document.getElementById('raw');
+rawBtn.addEventListener('click', () => {
+  const css = document.getElementById('designed');
+  const on = !css.disabled;
+  css.disabled = on;
+  document.getElementById('fonts').disabled = on;
+  rawBtn.textContent = on ? 'Bring the design back' : 'Let the default decide';
+  rawBtn.setAttribute('aria-pressed', String(on));
+});
+</script>
+
+</body>
+</html>
